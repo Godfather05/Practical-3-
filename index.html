@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Splitter</title>
+  <style>
+    :root {
+      --cyan: hsl(172, 67%, 45%);
+      --dark-cyan: hsl(183, 100%, 15%);
+      --grayish-cyan: hsl(186, 14%, 43%);
+      --light-cyan: hsl(185, 41%, 84%);
+      --very-light-cyan: hsl(189, 41%, 97%);
+      --background: hsl(185, 41%, 84%);
+      --white: hsl(0, 0%, 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: var(--background);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+      min-height: 100vh;
+    }
+
+    .title {
+      letter-spacing: 0.5rem;
+      color: var(--dark-cyan);
+      font-weight: bold;
+      margin-bottom: 2rem;
+      text-align: center;
+      font-size: 0.8rem;
+    }
+
+    .app {
+      background: var(--white);
+      display: flex;
+      flex-wrap: wrap;
+      border-radius: 1rem;
+      padding: 2rem;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      max-width: 900px;
+      width: 100%;
+    }
+
+    .input-section, .output-section {
+      flex: 1 1 300px;
+      margin: 1rem;
+    }
+
+    .input-section label {
+      color: var(--grayish-cyan);
+      margin-bottom: 0.5rem;
+      display: block;
+      font-size: 0.9rem;
+    }
+
+    .input-container {
+      position: relative;
+    }
+
+    .input-container::before {
+      content: "$";
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--grayish-cyan);
+      font-size: 1rem;
+    }
+
+    .input-people::before {
+      content: url('data:image/svg+xml;utf8,<svg fill="%239ba9aa" xmlns="http://www.w3.org/2000/svg" width="13" height="16"><path d="M6.5 0A3.5 3.5 0 1 1 3 3.5 3.5 3.5 0 0 1 6.5 0zM0 14a6.5 6.5 0 1 1 13 0z"/></svg>');
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .input-section input[type="number"],
+    .input-section input[type="text"] {
+      -moz-appearance: textfield;
+      appearance: textfield;
+      width: 100%;
+      padding: 0.8rem 1rem 0.8rem 2.5rem;
+      font-size: 1rem;
+      border-radius: 5px;
+      border: none;
+      margin-bottom: 1.5rem;
+      background-color: var(--very-light-cyan);
+      text-align: right;
+      font-weight: bold;
+      color: var(--dark-cyan);
+      outline: none;
+    }
+
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .tip-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tip-options button,
+    .tip-options input[type="text"] {
+      width: 100%;
+      height: 50px;
+      font-size: 1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .tip-options button {
+      background-color: var(--dark-cyan);
+      color: white;
+    }
+
+    .tip-options input[type="text"] {
+      background-color: transparent;
+      color: var(--dark-cyan);
+      text-align: center;
+    }
+
+    .tip-options button.active,
+    .tip-options button:hover {
+      background-color: var(--cyan);
+      color: var(--dark-cyan);
+    }
+
+    .output-section {
+      background-color: var(--dark-cyan);
+      color: white;
+      border-radius: 1rem;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .output-values p {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      font-size: 1rem;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .output-values p strong {
+      font-size: 2rem;
+      color: var(--cyan);
+      align-self: flex-end;
+    }
+
+    .output-values span {
+      font-size: 0.75rem;
+      color: var(--grayish-cyan);
+    }
+
+    .reset-btn {
+      padding: 1rem;
+      border: none;
+      border-radius: 5px;
+      background-color: var(--cyan);
+      color: var(--dark-cyan);
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      background-color: var(--light-cyan);
+    }
+
+    @media (max-width: 600px) {
+      .app {
+        flex-direction: column;
+        padding: 1rem;
+      }
+      .tip-options {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1 class="title">SPLI<br>TTER</h1>
+  <div class="app">
+    <div class="input-section">
+      <label for="bill">Bill</label>
+      <div class="input-container">
+        <input type="number" id="bill" placeholder="0" />
+      </div>
+
+      <label>Select Tip %</label>
+      <div class="tip-options">
+        <button type="button" data-tip="5">5%</button>
+        <button type="button" data-tip="10">10%</button>
+        <button type="button" data-tip="15">15%</button>
+        <button type="button" data-tip="25">25%</button>
+        <button type="button" data-tip="50">50%</button>
+        <input type="text" id="custom-tip" placeholder="Custom" />
+      </div>
+
+      <label for="people">Number of People</label>
+      <div class="input-container input-people">
+        <input type="number" id="people" placeholder="1" />
+      </div>
+    </div>
+
+    <div class="output-section">
+      <div class="output-values">
+        <p>
+          Tip Amount <span>/ person</span>
+          <strong id="tip-amount">$0.00</strong>
+        </p>
+        <p>
+          Total <span>/ person</span>
+          <strong id="total">$0.00</strong>
+        </p>
+      </div>
+      <button class="reset-btn" onclick="resetForm()">RESET</button>
+    </div>
+  </div>
+
+  <script>
+    const billInput = document.getElementById("bill");
+    const peopleInput = document.getElementById("people");
+    const customTip = document.getElementById("custom-tip");
+    const tipButtons = document.querySelectorAll(".tip-options button");
+    const tipAmountDisplay = document.getElementById("tip-amount");
+    const totalDisplay = document.getElementById("total");
+
+    let selectedTip = 0;
+
+    tipButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tipButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedTip = parseFloat(btn.dataset.tip);
+        customTip.value = "";
+        calculate();
+      });
+    });
+
+    customTip.addEventListener("input", () => {
+      tipButtons.forEach(b => b.classList.remove("active"));
+      selectedTip = parseFloat(customTip.value) || 0;
+      calculate();
+    });
+
+    billInput.addEventListener("input", calculate);
+    peopleInput.addEventListener("input", calculate);
+
+    function calculate() {
+      const bill = parseFloat(billInput.value);
+      const people = parseInt(peopleInput.value);
+
+      if (isNaN(bill) || isNaN(people) || people <= 0) {
+        tipAmountDisplay.textContent = "$0.00";
+        totalDisplay.textContent = "$0.00";
+        return;
+      }
+
+      const tip = (bill * selectedTip) / 100;
+      const total = bill + tip;
+
+      tipAmountDisplay.textContent = `$${(tip / people).toFixed(2)}`;
+      totalDisplay.textContent = `$${(total / people).toFixed(2)}`;
+    }
+
+    function resetForm() {
+      billInput.value = "";
+      peopleInput.value = "";
+      customTip.value = "";
+      tipButtons.forEach(b => b.classList.remove("active"));
+      selectedTip = 0;
+      tipAmountDisplay.textContent = "$0.00";
+      totalDisplay.textContent = "$0.00";
+    }
+  </script>
+</body>
+</html>
